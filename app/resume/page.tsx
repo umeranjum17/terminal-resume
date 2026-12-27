@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { motion } from "framer-motion";
 import { copy, profile, type TagColor } from "@/content/profile";
+import { withUtm } from "@/lib/utm";
 import {
   Mail,
   Globe,
@@ -213,6 +214,7 @@ function ResumeContent() {
           </Link>
           <button
             onClick={() => window.print()}
+            data-umami-event="resume_download"
             className="group flex items-center gap-2 px-4 py-1.5 text-sm font-medium text-orange border border-orange/40 rounded hover:bg-orange/10 transition-all"
           >
             <Download className="w-4 h-4" />
@@ -248,6 +250,9 @@ function ResumeContent() {
             <div className="flex flex-wrap justify-center gap-x-4 sm:gap-x-5 gap-y-2 text-xs sm:text-sm text-muted">
               <a
                 href={`mailto:${profile.email}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                data-umami-event="email_clicked"
                 className="flex items-center gap-1.5 hover:text-orange transition-colors"
               >
                 <Mail className="w-3.5 h-3.5" />
@@ -255,9 +260,10 @@ function ResumeContent() {
                 <span className="sm:hidden">email</span>
               </a>
               <a
-                href={profile.githubUrl}
+                href={withUtm(profile.githubUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="github_clicked"
                 className="flex items-center gap-1.5 hover:text-orange transition-colors"
               >
                 <svg
@@ -286,9 +292,10 @@ function ResumeContent() {
                 <span className="sm:hidden">web</span>
               </a>
               <a
-                href={profile.linkedinUrl}
+                href={withUtm(profile.linkedinUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="linkedin_clicked"
                 className="flex items-center gap-1.5 hover:text-orange transition-colors"
               >
                 <svg
@@ -381,9 +388,10 @@ function ResumeContent() {
                     </h3>
                     {project.url && (
                       <a
-                        href={project.url}
+                        href={withUtm(project.url)}
                         target="_blank"
                         rel="noopener noreferrer"
+                        data-umami-event="project_clicked"
                         className="text-muted hover:text-orange transition-colors"
                       >
                         <ExternalLink className="w-3.5 h-3.5" />
@@ -469,9 +477,10 @@ function ResumeContent() {
             <p>
               {copy.resume.builtWith}{" "}
               <a
-                href={profile.githubUrl}
+                href={withUtm(profile.githubUrl)}
                 target="_blank"
                 rel="noopener noreferrer"
+                data-umami-event="github_clicked"
                 className="text-orange hover:underline"
               >
                 GitHub

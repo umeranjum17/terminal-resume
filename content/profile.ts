@@ -16,6 +16,12 @@ const englishProfile = {
   currentTeam: "Foundations",
   locale: "en",
   direction: "ltr",
+  // Umami visit analytics. `domains` limits recording to these hosts; an empty `websiteId` loads nothing.
+  analytics: {
+    scriptUrl: "https://umami.178-104-81-27.sslip.io/script.js",
+    websiteId: "5d35d67f-a9a9-4043-8244-8bdb85084aee",
+    domains: "umer.sh,www.umer.sh",
+  },
   headline:
     "Lead software engineer with 9+ years across fintech, payments infrastructure, travel commerce, and high-leverage product engineering.",
   summary:
