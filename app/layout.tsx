@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { defaultLocale, profile } from "@/content/profile";
 import "./globals.css";
 
@@ -39,7 +40,17 @@ export default function RootLayout({
 }>) {
   return (
     <html lang={defaultLocale} dir={profile.direction} className="h-full">
-      <body className="h-full font-mono antialiased">{children}</body>
+      <body className="h-full font-mono antialiased">
+        {children}
+        {profile.analytics.websiteId && (
+          <Script
+            src={profile.analytics.scriptUrl}
+            data-website-id={profile.analytics.websiteId}
+            data-domains={profile.analytics.domains}
+            strategy="afterInteractive"
+          />
+        )}
+      </body>
     </html>
   );
 }

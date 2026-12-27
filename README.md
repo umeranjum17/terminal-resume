@@ -6,7 +6,7 @@
 
 An open-source terminal-style portfolio and one-page resume built with Next.js 16, Tailwind CSS v4, and Framer Motion.
 
-**Live demo:** [umer.sh](https://umer.sh)
+**Live demo:** [umer.sh](https://umer.sh/?utm_source=github&utm_medium=readme&utm_campaign=terminal-resume)
 
 The project is designed so most forks only edit one file:
 
@@ -48,6 +48,7 @@ For a basic fork, update:
 - `name`, `role`, `focus`, `location`
 - `email`, `website`, `websiteUrl`, `github`, `githubUrl`, `linkedin`, `linkedinUrl`
 - `headline`, `summary`, `highlights`
+- `analytics` — your own Umami script, website id and domains, or `websiteId: ""` to load nothing (the committed values record page views and resume-page clicks on umer.sh only)
 - `experience`, `projects`, `skills`, `education`
 - `terminal.handle`, `terminal.host`, `terminal.timeZone`, `terminal.timeZoneLabel`
 
